@@ -1,0 +1,83 @@
+<!-- app/templates/index.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>House Price Prediction</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f6fa;
+            color: #2f3640;
+            text-align: center;
+            padding: 40px;
+        }
+        h1 {
+            color: #273c75;
+        }
+        form {
+            display: inline-block;
+            background: #fff;
+            padding: 25px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+            border-radius: 6px;
+            border: 1px solid #dcdde1;
+        }
+        button {
+            margin-top: 20px;
+            background: #273c75;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #40739e;
+        }
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #44bd32;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🏡 House Price Prediction</h1>
+    <form action="/predict" method="post">
+        <label>Overall Quality:</label>
+        <input type="number" name="OverallQual" required>
+
+        <label>Living Area (sq ft):</label>
+        <input type="number" name="GrLivArea" required>
+
+        <label>Garage Cars:</label>
+        <input type="number" name="GarageCars" required>
+
+        <label>Total Basement Area (sq ft):</label>
+        <input type="number" name="TotalBsmtSF" required>
+
+        <label>Year Built:</label>
+        <input type="number" name="YearBuilt" required>
+
+        <button type="submit">Predict Price</button>
+    </form>
+
+    {% if prediction_text %}
+    <div class="result">{{ prediction_text }}</div>
+    {% endif %}
+</body>
+</html>
